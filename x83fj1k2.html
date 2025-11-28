@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background-image: url("data:image/svg+xml;base64,CjxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nMTIwMCcgaGVpZ2h0PSc4MDAnPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSdiZycgeDE9JzAnIHkxPScwJyB4Mj0nMCcgeTI9JzEnPgogICAgICA8c3RvcCBvZmZzZXQ9JzAlJyBzdG9wLWNvbG9yPScjZmZlMGViJy8+CiAgICAgIDxzdG9wIG9mZnNldD0nMTAwJScgc3RvcC1jb2xvcj0nI2ZmZDFlMicvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9JzEyMDAnIGhlaWdodD0nODAwJyBmaWxsPSd1cmwoI2JnKScvPgoKICA8IS0tIExFRlQgU0lERSBGTE9XRVJTIC0tPgogIDxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDQwLDEwMCkgc2NhbGUoMS4yKScgb3BhY2l0eT0nMC45NSc+CiAgICA8Y2lyY2xlIGN4PSc2MCcgY3k9JzYwJyByPSc1MCcgZmlsbD0nI2ZmOWZiZCcvPgogICAgPGcgZmlsbD0nI2ZmZDZlNyc+CiAgICAgIDxlbGxpcHNlIGN4PSc2MCcgY3k9JzEwJyByeD0nMTgnIHJ5PSczMicgdHJhbnNmb3JtPSdyb3RhdGUoLTIwIDYwIDYwKScvPgogICAgICA8ZWxsaXBzZSBjeD0nMTEwJyBjeT0nNjAnIHJ4PScxOCcgcnk9JzMyJyB0cmFuc2Zvcm09J3JvdGF0ZSgyMCA2MCA2MCknLz4KICAgICAgPGVsbGlwc2UgY3g9JzYwJyBjeT0nMTEwJyByeD0nMTgnIHJ5PSczMicgdHJhbnNmb3JtPSdyb3RhdGUoMTYwIDYwIDYwKScvPgogICAgICA8ZWxsaXBzZSBjeD0nMTAnIGN5PSc2MCcgcng9JzE4JyByeT0nMzInIHRyYW5zZm9ybT0ncm90YXRlKC0xNjAgNjAgNjApJy8+CiAgICA8L2c+CiAgICA8Y2lyY2xlIGN4PSc2MCcgY3k9JzYwJyByPScxOCcgZmlsbD0nI2ZmYmZkNCcvPgogIDwvZz4KCiAgPGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoNDAsMzYwKSBzY2FsZSgxKScgb3BhY2l0eT0nMC45Jz4KICAgIDxjaXJjbGUgY3g9JzUwJyBjeT0nNTAnIHI9JzQwJyBmaWxsPScjZmZiZGQ2Jy8+CiAgICA8Y2lyY2xlIGN4PSc1MCcgY3k9JzUwJyByPScxNScgZmlsbD0nI2ZmZjJmNicvPgogIDwvZz4KCiAgPCEtLSBSSUdIVCBTSURFIEZMT1dFUlMgLS0+CiAgPGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMTAyMCwxNTApIHNjYWxlKDEuMjUpJyBvcGFjaXR5PScwLjk1Jz4KICAgIDxjaXJjbGUgY3g9JzYwJyBjeT0nNjAnIHI9JzUwJyBmaWxsPScjZmZjMmQ0Jy8+CiAgICA8ZyBmaWxsPScjZmZlNmVmJz4KICAgICAgPGVsbGlwc2UgY3g9JzYwJyBjeT0nMTAnIHJ4PScxOCcgcnk9JzMyJyB0cmFuc2Zvcm09J3JvdGF0ZSgtMjAgNjAgNjApJy8+CiAgICAgIDxlbGxpcHNlIGN4PScxMTAnIGN5PSc2MCcgcng9JzE4JyByeT0nMzInIHRyYW5zZm9ybT0ncm90YXRlKDIwIDYwIDYwKScvPgogICAgICA8ZWxsaXBzZSBjeD0nNjAnIGN5PScxMTAnIHJ4PScxOCcgcnk9JzMyJyB0cmFuc2Zvcm09J3JvdGF0ZSgxNjAgNjAgNjApJy8+CiAgICAgIDxlbGxpcHNlIGN4PScxMCcgY3k9JzYwJyByeD0nMTgnIHJ5PSczMicgdHJhbnNmb3JtPSdyb3RhdGUoLTE2MCA2MCA2MCknLz4KICAgIDwvZz4KICAgIDxjaXJjbGUgY3g9JzYwJyBjeT0nNjAnIHI9JzE4JyBmaWxsPScjZmZiZWQxJy8+CiAgPC9nPgoKICA8ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxMDIwLDQyMCkgc2NhbGUoMC45KScgb3BhY2l0eT0nMC45Jz4KICAgIDxjaXJjbGUgY3g9JzUwJyBjeT0nNTAnIHI9JzQwJyBmaWxsPScjZmZjN2Q5Jy8+CiAgICA8Y2lyY2xlIGN4PSc1MCcgY3k9JzUwJyByPScxNScgZmlsbD0nI2ZmZjVmNycvPgogIDwvZz4KCjwvc3ZnPgo=");
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 50px 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #4a1f2c;
+  }
+
+  .overlay {
+    background: rgba(255, 245, 250, 0.9);
+    max-width: 900px;
+    margin: auto;
+    padding: 60px;
+    border-radius: 30px;
+    border: 3px solid rgba(255,179,204,0.7);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 70px;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #b33968;
+  }
+
+  p {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    color: #6a2b42;
+  }
+
+  .signature {
+    text-align: right;
+    margin-top: 30px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #b33968;
+  }
+</style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>For Imane</h1>
+    <p>"Some people don't realize how much beauty they bring just by being themselves.
+You're one of those people."
+
+"You have this calm, soft kind of presence like flowers opening quietly in the morning,
+not trying to impress anyone, just being naturally beautiful."
+
+"Even if we're not talking the same way now, I still believe your birthday is special
+because YOU are."
+
+"I hope this year gives you peace, happiness that feels light,
+small moments that warm your heart, and success in everything you're working for."
+
+Happy Birthday, Imane.
+You deserve a year that's kind to you, full of soft days and beautiful surprises.
+</p>
+    <div class="signature">— S</div>
+  </div>
+</body>
+</html>
